@@ -6,9 +6,10 @@
   <title>Lehulum Community Astronomy &amp; Education Outreach</title>
   <style>
     :root {
-      --bg-dark: #060b19;
-      --bg-card: #0f172a;
-      --border: #1e293b;
+      --bg-dark: #050914;
+      --bg-surface: #0c1324;
+      --bg-card: #111b33;
+      --border: #1e2d4d;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #fbbf24;
@@ -17,23 +18,25 @@
       --sky: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; width: 100%; }
 
     /* Navigation */
     nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 11, 25, 0.92);
-      backdrop-filter: blur(8px);
+      z-index: 100;
+      background: rgba(5, 9, 20, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -41,15 +44,50 @@
       justify-content: space-between;
       align-items: center;
       padding: 16px 20px;
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
     }
-    .brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); letter-spacing: 0.5px; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--text-muted); }
-    .nav-links a:hover { color: var(--accent); }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--accent);
+      background: rgba(251, 191, 36, 0.1);
+    }
 
-    /* Hero */
-    header { text-align: center; padding: 80px 20px 64px; }
+    /* Views */
+    .view-section { display: none; padding: 48px 0 80px; flex: 1; }
+    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(12, 19, 36, 0.92), rgba(5, 9, 20, 0.85)),
+                  url('https://unsplash.com') center/cover;
+      border: 1px solid var(--border);
+      padding: 72px 32px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
     .badge {
       display: inline-block;
       padding: 6px 14px;
@@ -58,60 +96,74 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--accent);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
     h1 span { color: var(--accent); }
-    .hero-sub { max-width: 650px; margin: 0 auto 32px; color: var(--text-muted); font-size: 1.1rem; }
-    .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .hero-sub { max-width: 680px; margin: 0 auto 30px; color: #cbd5e1; font-size: 1.08rem; }
+    .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     .btn {
       padding: 12px 24px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
       transition: 0.2s;
       display: inline-block;
     }
-    .btn-primary { background: var(--accent); color: #060b19; }
+    .btn-primary { background: var(--accent); color: #050914; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
     .btn-secondary:hover { border-color: var(--accent); }
 
-    /* Sections */
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    h2 { font-size: 1.9rem; font-weight: 700; }
-    .section-sub { color: var(--text-muted); font-size: 0.95rem; margin-top: 4px; }
-    .search-box {
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      width: 100%;
-      max-width: 300px;
-    }
-    .search-box:focus { outline: none; border-color: var(--accent); }
-
-    /* Grid & Cards */
-    .grid-3 {
+    /* Stats Strip */
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
     }
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Section Headings */
+    .section-head { margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    h2 { font-size: 1.85rem; font-weight: 700; }
+    .subtext { color: var(--text-muted); font-size: 0.95rem; margin-top: 4px; }
+
+    /* Photo Showcase Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .photo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .photo-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* Standard Cards */
     .card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
@@ -120,87 +172,156 @@
       justify-content: space-between;
     }
     .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .tag-gold { color: var(--accent); }
-    .tag-green { color: var(--emerald); }
-    .tag-sky { color: var(--sky); }
-    .card h3 { font-size: 1.2rem; margin: 10px 0; }
-    .card p { color: var(--text-muted); font-size: 0.92rem; }
-    .card-link { margin-top: 20px; font-weight: 600; font-size: 0.9rem; display: inline-block; }
+    .gold { color: var(--accent); }
+    .green { color: var(--emerald); }
+    .sky { color: var(--sky); }
+    .card h3, .photo-body h3 { font-size: 1.18rem; margin: 8px 0; }
+    .card p, .photo-body p { color: var(--text-muted); font-size: 0.92rem; }
+    .card-link { margin-top: 18px; font-weight: 600; font-size: 0.9rem; display: inline-block; }
     .card-link:hover { text-decoration: underline; }
 
-    /* Banner & Event Rows */
-    .cta-banner {
-      margin-top: 32px;
-      background: var(--bg-card);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .event-list { display: flex; flex-direction: column; gap: 16px; }
-    .event-row {
+    /* Search & Filter */
+    .search-box {
+      padding: 10px 16px;
+      border-radius: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      width: 100%;
+      max-width: 320px;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); }
+
+    /* Contact / Info Box */
+    .info-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      padding: 32px;
+      margin-top: 24px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 48px 20px;
+      padding: 40px 20px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.9rem;
+      background: var(--bg-surface);
     }
     footer strong { color: var(--text-main); }
     footer a { color: var(--accent); }
-
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-    }
   </style>
 </head>
 <body>
 
+  <!-- Navigation Bar -->
   <nav>
     <div class="nav-inner">
-      <a href="#" class="brand">✦ LEHULUM ASTRONOMY</a>
+      <div class="brand" onclick="switchTab('home')">✦ LEHULUM ASTRONOMY</div>
       <div class="nav-links">
-        <a href="#resources">Resource Library</a>
-        <a href="#incubator">Student Incubator</a>
-        <a href="#events">Stargazing &amp; Outreach</a>
-        <a href="#contact">Contact</a>
+        <button class="nav-btn active" id="btn-home" onclick="switchTab('home')">Home &amp; Gallery</button>
+        <button class="nav-btn" id="btn-resources" onclick="switchTab('resources')">Resource Library</button>
+        <button class="nav-btn" id="btn-incubator" onclick="switchTab('incubator')">Student Incubator</button>
+        <button class="nav-btn" id="btn-events" onclick="switchTab('events')">Stargazing &amp; Outreach</button>
+        <button class="nav-btn" id="btn-contact" onclick="switchTab('contact')">About &amp; Contact</button>
       </div>
     </div>
   </nav>
 
-  <header class="container">
-    <span class="badge">Open-Access Space Science Education</span>
-    <h1>Giving the Sky to <span>Curious Minds</span></h1>
-    <p class="hero-sub">
-      Lehulum Community Astronomy &amp; Education Outreach connects students across Ethiopia with zero-cost astronomy textbooks, research mentorship, global competitions, and community stargazing programs.
-    </p>
-    <div class="btn-group">
-      <a href="#resources" class="btn btn-primary">Explore Free Resources</a>
-      <a href="#incubator" class="btn btn-secondary">Join the Incubator</a>
+  <!-- VIEW 1: HOME & VISUAL SHOWCASE -->
+  <main id="view-home" class="view-section active container">
+    <div class="hero">
+      <span class="badge">Lehulum Community Astronomy &amp; Education Outreach</span>
+      <h1>Giving the Sky to <span>Curious Minds</span></h1>
+      <p class="hero-sub">
+        Empowering youth and local communities across Ethiopia with open-access astronomy textbooks, research incubation, global Olympiad mentorship, and public night-sky observation.
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="switchTab('resources')">Explore Resource Library</button>
+        <button class="btn btn-secondary" onclick="switchTab('incubator')">Join Student Incubator</button>
+      </div>
     </div>
-  </header>
 
-  <section id="resources" class="container">
-    <div class="section-header">
+    <!-- Impact Metrics -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">100% Free</div>
+        <div class="stat-label">Open-Access Textbooks &amp; Labs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">400+</div>
+        <div class="stat-label">Catalogued Exoplanet Models</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Zero-Cost</div>
+        <div class="stat-label">Naked-Eye Sky Lab Curriculum</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Nationwide</div>
+        <div class="stat-label">School Clubs &amp; Outreach Network</div>
+      </div>
+    </div>
+
+    <!-- Front Page Photo Showcase -->
+    <div class="section-head">
+      <div>
+        <h2>Outreach &amp; Sky Lab Gallery</h2>
+        <p class="subtext">Visual highlights from our student workshops, night-sky observations, and educational programs.</p>
+      </div>
+      <button class="btn btn-secondary" onclick="switchTab('events')">Upcoming Sessions →</button>
+    </div>
+
+    <div class="grid-3">
+      <!-- Photo Card 1 (Replace src="photo1.jpg" after uploading your photo to GitHub) -->
+      <div class="photo-card">
+        <img src="https://unsplash.com" alt="Night Sky Observation" />
+        <div class="photo-body">
+          <div>
+            <span class="tag gold">Night-Sky Observation</span>
+            <h3>Community Stargazing Sessions</h3>
+            <p>Guiding students and local families through constellation mapping, lunar phases, and planetary tracking under Ethiopian skies.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="switchTab('events')" class="card-link gold">Join Next Sky Watch →</a>
+        </div>
+      </div>
+
+      <!-- Photo Card 2 -->
+      <div class="photo-card">
+        <img src="photo2.jpg" onerror="this.style.background='#0f172a'" alt="Youth Astrophysics Lab" />
+        <div class="photo-body">
+          <div>
+            <span class="tag sky">Research Incubation</span>
+            <h3>Youth Astrophysics &amp; Coding Labs</h3>
+            <p>Mentoring high school and gap-year students in Python data analysis, exoplanet transit curves, and scientific writing.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="switchTab('incubator')" class="card-link sky">Explore Incubator →</a>
+        </div>
+      </div>
+
+      <!-- Photo Card 3 -->
+      <div class="photo-card">
+        <img src="photo3.jpg" onerror="this.style.background='#0f172a'" alt="Zero-Equipment School Workshop" />
+        <div class="photo-body">
+          <div>
+            <span class="tag green">Educational Equity</span>
+            <h3>Zero-Equipment School Workshops</h3>
+            <p>Bringing hands-on astronomy lessons and indigenous calendar science to classrooms without telescopes or labs.</p>
+          </div>
+          <a href="javascript:void(0)" onclick="switchTab('resources')" class="card-link green">Download Curriculum →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: RESOURCE LIBRARY -->
+  <section id="view-resources" class="view-section container">
+    <div class="section-head">
       <div>
         <h2>Astronomy Resource Library</h2>
-        <p class="section-sub">Free textbooks, sky labs, and competition guides for students and teachers.</p>
+        <p class="subtext">Download free textbooks, Olympiad prep kits, and interactive astrophysics tools.</p>
       </div>
       <input type="text" id="resourceSearch" class="search-box" onkeyup="filterResources()" placeholder="Search textbooks, labs, competitions..." />
     </div>
@@ -208,108 +329,157 @@
     <div class="grid-3">
       <div class="card resource-card">
         <div>
-          <span class="tag tag-gold">Open Textbook</span>
+          <span class="tag gold">Open Textbook</span>
           <h3>Astronomy Textbook for Underserved Youths</h3>
-          <p>Five-chapter introductory guide featuring zero-cost naked-eye Sky Labs and African astronomical heritage.</p>
+          <p>Five-chapter introductory guide featuring zero-cost naked-eye Sky Labs, solar system mechanics, and African astronomical heritage.</p>
         </div>
-        <a href="YOUR_PDF_OR_DRIVE_LINK_HERE" target="_blank" class="card-link tag-gold">Download Free PDF →</a>
+        <a href="YOUR_PDF_OR_DRIVE_LINK_HERE" target="_blank" class="card-link gold">Download Free PDF →</a>
       </div>
 
       <div class="card resource-card">
         <div>
-          <span class="tag tag-green">Competition Prep</span>
+          <span class="tag green">Competition Prep</span>
           <h3>IAAC &amp; Olympiad Starter Kit</h3>
-          <p>Curated astrophysics problem sets, LaTeX templates, and application timelines for international competitions.</p>
+          <p>Curated astrophysics problem sets, LaTeX paper templates, and application timelines for international astronomy competitions.</p>
         </div>
-        <a href="YOUR_RESOURCE_LINK_HERE" target="_blank" class="card-link tag-green">Access Study Folder →</a>
+        <a href="YOUR_RESOURCE_LINK_HERE" target="_blank" class="card-link green">Access Study Folder →</a>
       </div>
 
       <div class="card resource-card">
         <div>
-          <span class="tag tag-sky">Interactive Data</span>
+          <span class="tag sky">Interactive Data</span>
           <h3>Exoplanet &amp; Agro-Astronomy Tools</h3>
-          <p>Interactive catalogue of 400+ exoplanets and seasonal sky-calendar models for local agriculture.</p>
+          <p>Interactive catalogue of 400+ exoplanets alongside seasonal sky-calendar models supporting local agriculture.</p>
         </div>
-        <a href="YOUR_STREAMLIT_APP_LINK_HERE" target="_blank" class="card-link tag-sky">Launch Interactive App →</a>
+        <a href="YOUR_STREAMLIT_APP_LINK_HERE" target="_blank" class="card-link sky">Launch Interactive App →</a>
+      </div>
+
+      <div class="card resource-card">
+        <div>
+          <span class="tag gold">Teacher Guide</span>
+          <h3>School Astronomy Club Handbook</h3>
+          <p>Step-by-step syllabus for student leaders and teachers to run weekly astronomy club meetings with zero budget.</p>
+        </div>
+        <a href="YOUR_CLUB_HANDBOOK_LINK_HERE" target="_blank" class="card-link gold">Download Handbook →</a>
       </div>
     </div>
   </section>
 
-  <section id="incubator" class="container">
-    <h2>Student Incubator &amp; Global Programs</h2>
-    <p class="section-sub" style="margin-bottom: 32px;">Structured pathways to take high school and gap-year students from curiosity to published research.</p>
+  <!-- VIEW 3: STUDENT INCUBATOR & PARTNER PROGRAMS -->
+  <section id="view-incubator" class="view-section container">
+    <div class="section-head">
+      <div>
+        <h2>Student Incubator &amp; Global Programs</h2>
+        <p class="subtext">Connecting local students with research mentorship, partner incubation systems, and global astronomy programs.</p>
+      </div>
+      <a href="YOUR_GOOGLE_FORM_INCUBATOR_LINK" target="_blank" class="btn btn-primary">Apply to Incubator</a>
+    </div>
 
     <div class="grid-3">
       <div class="card">
         <div>
-          <span class="tag tag-gold">01. Research Cohort</span>
-          <h3>Peer Mentorship &amp; Data</h3>
-          <p>Hands-on guidance on Python data analysis, exoplanet light curves, and writing scientific papers.</p>
+          <span class="tag gold">Track 01</span>
+          <h3>Astrophysics Research Cohort</h3>
+          <p>Students pair with peer mentors to analyze real telescope datasets, model exoplanet atmospheres, and draft research preprints.</p>
         </div>
       </div>
+
       <div class="card">
         <div>
-          <span class="tag tag-gold">02. Program Matching</span>
-          <h3>Global Opportunities</h3>
-          <p>Direct support applying to IAU outreach grants, NASA Space Apps, and international summer schools.</p>
+          <span class="tag sky">Track 02</span>
+          <h3>Partner Incubator Exchange</h3>
+          <p>Cross-hub collaboration connecting Ethiopian student innovators with partner STEM incubators, science fairs, and global mentors.</p>
         </div>
       </div>
+
       <div class="card">
         <div>
-          <span class="tag tag-gold">03. School Chapters</span>
-          <h3>Local Astronomy Clubs</h3>
-          <p>Toolkits for student leaders to launch and run active astronomy clubs in regional and boarding schools.</p>
+          <span class="tag green">Track 03</span>
+          <h3>Global Program Placement</h3>
+          <p>Dedicated application workshops for IAU Office of Astronomy for Development projects, NASA Space Apps, and international summer schools.</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="cta-banner">
+  <!-- VIEW 4: STARGAZING & COMMUNITY OUTREACH -->
+  <section id="view-events" class="view-section container">
+    <div class="section-head">
       <div>
-        <h3>Apply for the Next Incubator Cohort</h3>
-        <p class="section-sub">Open to all high school and gap-year students in Ethiopia. No prior telescope or coding experience required.</p>
+        <h2>Stargazing &amp; Community Outreach</h2>
+        <p class="subtext">Register for upcoming night-sky observation events or request an outreach workshop for your school.</p>
       </div>
-      <a href="YOUR_GOOGLE_FORM_INCUBATOR_LINK" target="_blank" class="btn btn-primary">Submit Application</a>
     </div>
-  </section>
 
-  <section id="events" class="container">
-    <h2>Stargazing &amp; Community Outreach</h2>
-    <p class="section-sub" style="margin-bottom: 32px;">Upcoming night-sky observation sessions, school workshops, and farmer climate-calendar trainings.</p>
-
-    <div class="event-list">
-      <div class="event-row">
+    <div class="grid-3">
+      <div class="card">
         <div>
-                    <span class="tag tag-gold">Monthly Sky Watch</span>
+          <span class="tag gold">Monthly Public Event</span>
           <h3>Community Stargazing &amp; Constellation Night</h3>
-          <p class="section-sub">Open evening session covering planetary alignment, lunar craters, and Ethiopian star lore.</p>
+          <p>Evening naked-eye and binocular observation covering seasonal constellations, planetary conjunctions, and Ethiopian star lore.</p>
         </div>
-        <a href="YOUR_GOOGLE_FORM_EVENT_RSVP_LINK" target="_blank" class="btn btn-secondary">Register Free →</a>
+        <a href="YOUR_GOOGLE_FORM_EVENT_RSVP_LINK" target="_blank" class="card-link gold">Register Free →</a>
       </div>
 
-      <div class="event-row">
+      <div class="card">
         <div>
-          <span class="tag tag-green">Outreach Workshop</span>
-          <h3>Host an Outreach Session at Your School</h3>
-          <p class="section-sub">Invite Lehulum to run a hands-on Sky Lab or astronomy career seminar for your students.</p>
+          <span class="tag green">School Partnership</span>
+          <h3>Host a Lehulum Sky Lab at Your School</h3>
+          <p>Invite our outreach team to deliver an interactive astronomy workshop and Olympiad orientation for your students.</p>
         </div>
-        <a href="YOUR_GOOGLE_FORM_SCHOOL_REQUEST_LINK" target="_blank" class="btn btn-secondary">Request a Visit →</a>
+        <a href="YOUR_GOOGLE_FORM_SCHOOL_REQUEST_LINK" target="_blank" class="card-link green">Request a Visit →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag sky">Community Workshop</span>
+          <h3>Indigenous Sky Calendars &amp; Climate Literacy</h3>
+          <p>Connecting traditional Ethiopian astronomical timekeeping with modern seasonal weather patterns for rural communities.</p>
+        </div>
+        <a href="mailto:esmelealemhaddis09@gmail.com" class="card-link sky">Partner With Us →</a>
       </div>
     </div>
   </section>
-  
-  <footer id="contact">
+
+  <!-- VIEW 5: ABOUT & CONTACT -->
+  <section id="view-contact" class="view-section container">
+    <h2>About Lehulum Community Astronomy</h2>
+    <p class="subtext">Making space science accessible across Ethiopia without financial or geographic barriers.</p>
+
+    <div class="info-panel">
+      <h3 style="margin-bottom: 12px; color: var(--accent);">Our Mission</h3>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">
+        "Lehulum" means "For Everyone" in Amharic. We believe every curious student—whether in Addis Ababa or a rural boarding school—deserves access to modern astrophysics tools, research mentorship, and the wonder of the night sky.
+      </p>
+      <h3 style="margin-bottom: 12px; color: var(--accent);">Get Involved or Partner With Us</h3>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">
+        Are you an astronomy club, STEM incubator, educator, or researcher looking to collaborate or share student opportunities? Reach out directly:
+      </p>
+      <p><strong>Email:</strong> <a href="mailto:esmelealemhaddis09@gmail.com" style="color: var(--accent);">esmelealemhaddis09@gmail.com</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
     <p><strong>Lehulum Community Astronomy &amp; Education Outreach</strong></p>
-    <p style="margin-top: 6px;">Making space science accessible to every student and community across Ethiopia.</p>
+    <p style="margin-top: 6px;">Open-Access Space Science, Student Incubation &amp; Public Stargazing Across Ethiopia.</p>
     <p style="margin-top: 16px;">Contact: <a href="mailto:esmelealemhaddis09@gmail.com">esmelealemhaddis09@gmail.com</a></p>
   </footer>
 
+  <!-- Interactive Tab & Search Script -->
   <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      document.getElementById('btn-' + tabName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function filterResources() {
       const query = document.getElementById('resourceSearch').value.toLowerCase();
-      const cards = document.querySelectorAll('.resource-card');
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(query) ? 'flex' : 'none';
+      document.querySelectorAll('.resource-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query) ? 'flex' : 'none';
       });
     }
   </script>
